@@ -1,0 +1,27 @@
+[
+  {"name": "A", "edges": ["B", "E", "F", "G", "H", "I", "J"]}
+,
+  {"name": "B", "edges": ["A", "C"]}
+,
+  {"name": "C", "edges": ["B", "D"]}
+,
+  {"name": "D", "edges": ["C", "D1", "D2", "D3"]}
+,
+  {"name": "D1", "edges": ["D"]}
+,
+  {"name": "D2", "edges": ["D"]}
+,
+  {"name": "D3", "edges": ["D"]}
+,
+  {"name": "E", "edges": ["A"]}
+,
+  {"name": "F", "edges": ["A"]}
+,
+  {"name": "G", "edges": ["A"]}
+,
+  {"name": "I", "edges": ["A"]}
+, 
+  {"name": "J", "edges": ["A"]}
+,
+  {"name": "J", "edges": ["A"]}
+]

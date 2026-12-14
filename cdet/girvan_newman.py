@@ -12,7 +12,7 @@ import networkx as nx
 import numpy as np
 from heapq import heappush, heappop
 from itertools import count
-from networkx.algorithms.community.centrality import girvan_newman
+from networkx.algorithms.community.centrality import girvan_newman # type: ignore
 
 def edge_betweenness_centrality(G,normalized=True):
   """
@@ -152,7 +152,7 @@ def girvan_newman(graph, num_communities):
   while(cc_count < num_communities):
     edge = edge_to_remove(graph)
     removed_edges.append(edge)
-    graph.remove_edge(edge[0], edge[1])
+    graph.remove_edge(edge[0], edge[1]) # type: ignore
     cc_node_set = nx.connected_components(graph)
     cc_count = nx.number_connected_components(graph)
   return cc_node_set, removed_edges
@@ -163,70 +163,28 @@ def get_remaining_edges(graph, removed_edges):
       graph.remove_edge(edge[0], edge[1])
   return graph
 
-"""### Zachary's Karate Club"""
+def apply_girvan_newman(G, k, colors):
+    # Girvan Newman with k = 5 community detection
+    G2 = G.copy()
+    num_communities = k
+    communities, removed_edges = girvan_newman(G2,num_communities)
+    G2 = get_remaining_edges(G2, removed_edges)
+    node_groups = []
 
-# Original Zachary's Karate Club graph
-G = nx.karate_club_graph()
-pos = nx.spring_layout(G, k=0.1, iterations=30, scale=1.3)
-nx.draw_networkx_nodes(G, pos=pos)
-nx.draw_networkx_labels(G, pos=pos)
-nx.draw_networkx_edges(G, pos=pos, width=2,alpha=1,edge_color='k')
-plt.show()
+    for i in communities:
+      node_groups.append(list(i))
 
-# Girvan Newman with k = 5 community detection
-num_communities = 5
-communities, removed_edges = girvan_newman(G,num_communities)
-G = get_remaining_edges(G, removed_edges)
-node_groups = []
+    color_map = []
+    for node in G2: 
+      for i in range(len(node_groups)):
+        if node in node_groups[i]:
+          color_map.append(colors[i])
 
-colors = ['yellow', 'green','blue','red','cyan']
-
-for i in communities:
-  node_groups.append(list(i))
-
-color_map = []
-for node in G: 
-  for i in range(len(node_groups)):
-    if node in node_groups[i]:
-      color_map.append(colors[i])  
-
-pos = nx.spring_layout(G, k=0.1, iterations=30, scale=1.3)
-nx.draw_networkx_nodes(G, pos=pos, node_color=color_map)
-nx.draw_networkx_labels(G, pos=pos)
-nx.draw_networkx_edges(G, pos=pos, edgelist=removed_edges, width=2, edge_color='k', style='dashed')
-nx.draw_networkx_edges(G, pos=pos, width=2,alpha=1,edge_color='k')
-plt.show()
-
-"""### Planted L-Partition"""
-
-# Original Planted L-Partition Graph
-G = nx.planted_partition_graph(5,30,0.8,0.1)
-pos = nx.spring_layout(G, k=0.1, iterations=30, scale=1.3)
-nx.draw_networkx_nodes(G, pos=pos)
-nx.draw_networkx_labels(G, pos=pos)
-nx.draw_networkx_edges(G, pos=pos, width=2,alpha=1,edge_color='k')
-plt.show()
-
-# Girvan Newman with k = 5 community detection
-num_communities = 5
-communities, removed_edges = girvan_newman(G,num_communities)
-G = get_remaining_edges(G, removed_edges)
-node_groups = []
-
-colors = ['yellow', 'green','blue','red','cyan']
-
-for i in communities:
-  node_groups.append(list(i))
-
-color_map = []
-for node in G: 
-  for i in range(len(node_groups)):
-    if node in node_groups[i]:
-      color_map.append(colors[i])
-
-pos = nx.spring_layout(G, k=0.1, iterations=15, scale=10)
-nx.draw_networkx_nodes(G, pos=pos, node_color=color_map)
-nx.draw_networkx_labels(G, pos=pos)
-nx.draw_networkx_edges(G, pos=pos, edgelist=removed_edges, width=0.25, edge_color='k', style='dashed')
-nx.draw_networkx_edges(G, pos=pos, width=1,alpha=1,edge_color='k')
-plt.show()
+    # pos = nx.spring_layout(G, k=0.1, iterations=15, scale=10)
+    # nx.draw_networkx_nodes(G, pos=pos, node_color=color_map)
+    # nx.draw_networkx_labels(G, pos=pos)
+    # nx.draw_networkx_edges(G, pos=pos, edgelist=removed_edges, width=0.25, edge_color='k', style='dashed')
+    # nx.draw_networkx_edges(G, pos=pos, width=1,alpha=1,edge_color='k')
+    # plt.show()
+    
+    return {i: node_groups[i] for i in range(len(node_groups))}

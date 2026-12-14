@@ -244,52 +244,18 @@ def plantedl():
 
     return G, louvains_method(initial_vertices, initial_edges, m, k_i, w, edges_of_node, communities, full_community_list)
     
+def apply_louvains(G):
+    initial_vertices = list(G.nodes)
+    initial_edges = add_weight_to_edge(list(G.edges))
 
+    m, k_i = calc_wts(initial_vertices, initial_edges)
+    w = [0 for n in initial_vertices]
+    communities = [n for n in initial_vertices]
+    edges_of_node = get_edges_of_node(initial_edges)
+    full_community_list = []
 
+    result = louvains_method(initial_vertices, initial_edges, m, k_i, w, edges_of_node, communities, full_community_list)
+    final_partition = result[0]
+    final_modularity = result[1] # not used?
 
-def visualize_graph(G, pos, labels_dict=None, colors=None, node_size=100, edge_alpha=0.1, labels=False):
-    """
-    Visualizes graph with clusters as different colors
-    """
-
-    if labels_dict is not None and colors is not None:
-        for k, v in labels_dict.items():
-            # nodes
-            nx.draw_networkx_nodes(G, 
-                pos,
-                nodelist=v,
-                node_color=colors[k],
-                node_size=node_size
-            )
-    else:
-        nx.draw_networkx_nodes(G, pos, node_size=node_size) 
-        
-    if labels:
-        nx.draw_networkx_labels(G, pos)
-
-    nx.draw_networkx_edges(G, pos, width=1.0, alpha=edge_alpha)
-
-
-
-
-result = plantedl()
-G = result[0]
-final_partition = result[1][0]
-final_modularity = result[1][1]
-
-pos = nx.spring_layout(G)
-
-labels_dict = {i: final_partition[i] for i in range(len(final_partition))}
-
-COLORS =     ["tab:blue", "tab:orange", "tab:green", 
-     "tab:red", "tab:purple", "tab:brown", 
-     "tab:pink", "tab:gray", "tab:olive", 
-     "tab:cyan"]
-
-
-
-
-visualize_graph(G, pos, labels_dict=None, colors=COLORS, node_size=10)
-
-visualize_graph(G, pos, labels_dict=labels_dict, colors=COLORS, node_size=10)
-
+    return {i: final_partition[i] for i in range(len(final_partition))}

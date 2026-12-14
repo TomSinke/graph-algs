@@ -1,0 +1,9 @@
+[
+  {"name": "A", "edges": ["B", "C"]}
+,
+  {"name": "B", "edges": ["A", "D"]}
+,
+  {"name": "C", "edges": ["A", "D"]}
+,
+  {"name": "D", "edges": ["B", "C"]}
+]

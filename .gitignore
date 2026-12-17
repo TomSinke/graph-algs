@@ -2,3 +2,4 @@ graphs/grh_graph_raw.json
 graphs/grh_first_1000_lines_graph.json
 */__pycache__
 /images
+/graphs/*.json

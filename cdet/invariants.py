@@ -16,6 +16,10 @@ def graph_girth(G):
     return girth
 
 def calculate_general_invariants(G, explicit=False): # Explicit prints the list of all nodes and their values
+    # Most general information
+    print("Node count: " + str(G.number_of_nodes()))
+    print("Edge count: " + str(G.number_of_edges()))
+    
     # Calculate diameter of graph
     diam = nx.diameter(G)
     print("Diameter: " + str(diam))

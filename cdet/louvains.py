@@ -257,5 +257,7 @@ def apply_louvains(G):
     result = louvains_method(initial_vertices, initial_edges, m, k_i, w, edges_of_node, communities, full_community_list)
     final_partition = result[0]
     final_modularity = result[1] # not used?
+    
+    print("Louvain's method found " + str(len(final_partition)) + " clusters.")
 
     return {i: final_partition[i] for i in range(len(final_partition))}

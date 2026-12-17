@@ -8,27 +8,40 @@ from cdet.louvains import apply_louvains
 from cdet.spectral_clustering import spectral_clustering
 from cdet.parser import keep_largest_component, load_graph_json, parse_girvan_newman, parse_spectral_clustering
 
-COLORS = \
-    ["blue",
-     "red",
-     "green",
-     "cyan",
-     "magenta",
-     "yellow",
-     "black",
-     "white",
-     "gray",
-     "orange",
-     "purple",
-     "pink",
-     "brown",
-     "lime",
-     "navy",
-     "teal",
-     "olive",
-     "maroon",
-     "gold",
-     "silver"]
+# COLORS = \
+#     ["blue",
+#      "red",
+#      "green",
+#      "cyan",
+#      "magenta",
+#      "yellow",
+#      "black",
+#      "white",
+#      "gray",
+#      "orange",
+#      "purple",
+#      "pink",
+#      "brown",
+#      "lime",
+#      "navy",
+#      "teal",
+#      "olive",
+#      "maroon",
+#      "gold",
+#      "silver"]
+    
+COLORS = [
+    "#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00",
+    "#56B4E9", "#F0E442", "#000000", "#332288", "#88CCEE",
+    "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677",
+    "#882255", "#AA4499", "#661100", "#6699CC", "#4477AA",
+    "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377",
+    "#666666", "#1B9E77", "#D95F02", "#7570B3", "#E7298A",
+    "#66A61E", "#E6AB02", "#A6761D", "#A6CEE3", "#1F78B4",
+    "#B2DF8A", "#33A02C", "#FB9A99", "#E31A1C", "#FDBF6F",
+    "#FF7F00", "#CAB2D6", "#6A3D9A", "#B15928", "#8DD3C7",
+    "#BEBADA", "#FB8072", "#80B1D3", "#F4A582", "#92C5DE",
+]
 
 def visualize_graph(G, pos, labels_dict=None, colors=None, node_size=100, edge_alpha=0.1, labels=False):
 	# Draw nodes
@@ -55,12 +68,9 @@ def main():
     args = sys.argv[1:]
     
     # Read graph and take only the largest irreducible component
-    G = load_graph_json("./graphs/grh_first_100_lines_graph.json", include_edges=True, directed=False)
+    G = load_graph_json("./graphs/Logic_graph.json", include_edges=True, directed=False)
     G = keep_largest_component(G, directed=False)
     pos = nx.spring_layout(G)
-    
-    # Calculate some general graph invariants
-    calculate_general_invariants(G)
     
     # Check which algorithm to use
     labels_dict = None
@@ -83,6 +93,10 @@ def main():
             print("Finding graph of cliques")
             # Overwrite G and pos
             (G, pos) = calculate_clique_tree(G)
+            
+        elif args[1] == "invariants":
+            # Calculate some general graph invariants
+            calculate_general_invariants(G)
             
         else:
             # keep labels_dict = None to get the original graph back
